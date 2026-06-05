@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="H.博 Blog - 关于">
+    <title>关于 - H.博 Blog</title>
+    <link rel="stylesheet" href="styles.css?v=5">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+    <style>
+        /* 透明导航栏 */
+        .site-header {
+            background: transparent !important;
+            border-bottom: none !important;
+        }
+        .site-header.scrolled {
+            background: rgba(255,255,255,0.95) !important;
+            backdrop-filter: blur(8px) !important;
+            box-shadow: 0 1px 8px rgba(0,0,0,0.06) !important;
+        }
+        html.dark .site-header.scrolled {
+            background: rgba(35,35,35,0.95) !important;
+            box-shadow: 0 1px 8px rgba(0,0,0,0.3) !important;
+        }
+        .nav-link {
+            color: rgba(255,255,255,0.9) !important;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.2);
+            font-size: 13px !important;
+            padding: 6px 10px !important;
+        }
+        .nav-link:hover {
+            color: #fff !important;
+            background: rgba(255,255,255,0.15) !important;
+        }
+        .scrolled .nav-link {
+            color: #606266 !important;
+            text-shadow: none !important;
+        }
+        .scrolled .nav-link:hover {
+            color: #303133 !important;
+            background: #f5f7fa !important;
+        }
+        html.dark .scrolled .nav-link {
+            color: #b0b0b0 !important;
+        }
+        html.dark .scrolled .nav-link:hover {
+            color: #e5e5e5 !important;
+            background: #333 !important;
+        }
+        .theme-toggle, .search-toggle {
+            color: rgba(255,255,255,0.9) !important;
+        }
+        .theme-toggle:hover, .search-toggle:hover {
+            color: #fff !important;
+            background: rgba(255,255,255,0.15) !important;
+        }
+        .scrolled .theme-toggle, .scrolled .search-toggle {
+            color: var(--blog-text2) !important;
+        }
+        .scrolled .theme-toggle:hover, .scrolled .search-toggle:hover {
+            color: var(--blog-text) !important;
+            background: var(--blog-hover) !important;
+        }
+        html.dark .scrolled .theme-toggle, html.dark .scrolled .search-toggle {
+            color: #b0b0b0 !important;
+        }
+        html.dark .scrolled .theme-toggle:hover, html.dark .scrolled .search-toggle:hover {
+            color: #e5e5e5 !important;
+            background: #333 !important;
+        }
+        /* 页面Banner */
+        .page-hero {
+            position: relative;
+            width: 100%;
+            height: 40vh;
+            min-height: 280px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .page-hero .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.35);
+            z-index: 1;
+        }
+        .page-hero .hero-fade {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            background: linear-gradient(to bottom, transparent, var(--blog-bg));
+            z-index: 2;
+            pointer-events: none;
+        }
+        .page-hero-content {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            color: #fff;
+            padding: 0 24px;
+        }
+        .page-hero-title {
+            font-family: 'Noto Serif SC', 'ZCOOL XiaoWei', var(--blog-serif);
+            font-size: 36px;
+            font-weight: 900;
+            margin: 0 0 12px;
+            text-shadow: 0 3px 12px rgba(0,0,0,0.5);
+            line-height: 1.35;
+            letter-spacing: 8px;
+        }
+        .page-hero-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 2px;
+            background: rgba(255,255,255,0.6);
+            margin: 14px auto 0;
+            border-radius: 1px;
+        }
+        .page-hero-meta {
+            font-family: 'Noto Serif SC', 'ZCOOL XiaoWei', var(--blog-serif);
+            font-size: 15px;
+            margin: 0;
+            opacity: 0.85;
+            text-shadow: 0 1px 4px rgba(0,0,0,0.3);
+            letter-spacing: 3px;
+            font-style: italic;
+        }
+        @media (max-width: 768px) {
+            .page-hero {
+                height: 30vh;
+                min-height: 200px;
+            }
+            .page-hero-title {
+                font-size: 22px;
+            }
+            .page-hero .hero-fade {
+                height: 50px;
+            }
+        }
+        /* 视差背景层 */
+        .parallax-bg {
+            position: absolute;
+            top: -20%;
+            left: 0;
+            right: 0;
+            bottom: -20%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            will-change: transform;
+            z-index: 0;
+        }
+        .page-hero-content {
+            will-change: transform, opacity;
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="header-left">
+                <a href="index.html" class="site-title">H.博's Blog</a>
+                <nav class="nav-desktop">
+                    <a href="index.html" class="nav-link">
+                        <i class="iconfont icon-zhuye"></i> 主页
+                    </a>
+                    <a href="index.html" class="nav-link">
+                        <i class="iconfont icon-boke"></i> 博客
+                    </a>
+                    <a href="archive.html" class="nav-link">
+                        <i class="iconfont icon-guidang"></i> 归档
+                    </a>
+                    <a href="album.html" class="nav-link">
+                        <i class="iconfont icon-tupian"></i> 相册
+                    </a>
+                    <a href="links.html" class="nav-link">
+                        <i class="iconfont icon-lianjie"></i> 友链
+                    </a>
+                    <a href="message.html" class="nav-link">
+                        <i class="iconfont icon-liuyan"></i> 留言
+                    </a>
+                    <a href="about.html" class="nav-link">
+                        <i class="iconfont icon-guanyu"></i> 关于
+                    </a>
+                </nav>
+            </div>
+            <div class="header-right">
+                <button class="theme-toggle" title="切换到暗色模式">
+                    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+                </button>
+                <div class="search-area">
+                    <div class="search-box">
+                        <input type="text" placeholder="搜索文章..." class="search-input">
+                    </div>
+                    <button class="search-toggle" title="搜索">
+                        <i class="iconfont icon-sousuo"></i>
+                    </button>
+                </div>
+                <button class="mobile-menu-btn">
+                    <span class="bar"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="page-hero" style="background-image: url('https://blog.feitwnd.cc/assets/bgc-IXDcA65l.webp');">
+        <div class="hero-overlay"></div>
+        <div class="hero-fade"></div>
+        <div class="page-hero-content">
+            <h1 class="page-hero-title">关于</h1>
+            <p class="page-hero-meta">山野万里，我在路上</p>
+        </div>
+    </div>
+
+    <main class="blog-layout">
+        <div class="blog-main">
+            <div class="main-inner">
+                <div class="about-page">
+                    <div class="about-card">
+                        <div class="about-content">
+                            <div class="profile-section">
+                                <div class="profile-avatar">
+                                    <img src="avatar.jpg" alt="H.博">
+                                </div>
+                                <div class="profile-info">
+                                    <h2 class="profile-name">H.博</h2>
+                                    <p class="profile-desc">一个热爱技术、喜欢记录生活的开发者</p>
+                                    <div class="profile-tags">
+                                        <span class="profile-tag">前端开发</span>
+                                        <span class="profile-tag">Vue.js</span>
+                                        <span class="profile-tag">TypeScript</span>
+                                        <span class="profile-tag">摄影爱好者</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="about-section">
+                                <h3>关于我</h3>
+                                <p>你好！我是 FeiTwnd，一个热爱技术、喜欢记录生活的开发者。这个博客是我分享技术心得、生活感悟和一些胡思乱想的地方。</p>
+                                <p>我喜欢探索新技术，也喜欢用文字记录下自己的思考和成长。希望在这里能找到一些共鸣，也希望能帮助到有需要的人。</p>
+                            </div>
+                            
+                            <div class="about-section">
+                                <h3>技术栈</h3>
+                                <div class="tech-stack">
+                                    <div class="tech-item">
+                                        <span class="tech-name">前端</span>
+                                        <span class="tech-detail">Vue.js, React, TypeScript, JavaScript</span>
+                                    </div>
+                                    <div class="tech-item">
+                                        <span class="tech-name">后端</span>
+                                        <span class="tech-detail">Node.js, Python, Go</span>
+                                    </div>
+                                    <div class="tech-item">
+                                        <span class="tech-name">工具</span>
+                                        <span class="tech-detail">Git, Docker, VS Code</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="about-section">
+                                <h3>联系方式</h3>
+                                <div class="contact-info">
+                                    <div class="contact-item">
+                                        <i class="iconfont icon-youxiang"></i>
+                                        <span>email@example.com</span>
+                                    </div>
+                                    <div class="contact-item">
+                                        <i class="iconfont icon-github"></i>
+                                        <span>GitHub: feitwnd</span>
+                                    </div>
+                                    <a href="./个人简历/index.html" target="_blank" class="contact-item" style="text-decoration:none;">
+                                        <i class="iconfont icon-guanyu"></i>
+                                        <span>个人简历</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-copy">© 2024 H.博. All rights reserved.</div>
+            <div class="footer-links">
+                <a href="/api/blog/sitemap.xml" target="_blank" rel="noopener">Sitemap</a>
+                <span class="divider">|</span>
+                <a href="/api/blog/rss" target="_blank" rel="noopener">RSS</a>
+            </div>
+        </div>
+    </footer>
+
+    <button class="back-to-top" title="回到顶部" style="display: none;">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+    </button>
+
+    <script src="script.js?v=6"></script>
+    <script>
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('.site-header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // 从localStorage加载关于页面数据
+        (function() {
+            var saved = localStorage.getItem('about_page_data');
+            if (!saved) return;
+            try {
+                var data = JSON.parse(saved);
+                
+                // 头像
+                if (data.avatar) {
+                    var avatarImg = document.querySelector('.profile-avatar img');
+                    if (avatarImg) avatarImg.src = data.avatar;
+                }
+                
+                // 昵称
+                if (data.nickname) {
+                    var nameEl = document.querySelector('.profile-name');
+                    if (nameEl) nameEl.textContent = data.nickname;
+                }
+                
+                // 标签
+                if (data.tags) {
+                    var tagsContainer = document.querySelector('.profile-tags');
+                    if (tagsContainer) {
+                        var tags = data.tags.split(',');
+                        var tagsHtml = '';
+                        for (var i = 0; i < tags.length; i++) {
+                            tagsHtml += '<span class="profile-tag">' + tags[i].trim() + '</span>';
+                        }
+                        tagsContainer.innerHTML = tagsHtml;
+                    }
+                }
+                
+                // 自我介绍
+                if (data.intro) {
+                    var aboutSection = document.querySelector('.about-section');
+                    if (aboutSection) {
+                        var paragraphs = data.intro.split('\n');
+                        var pHtml = '';
+                        for (var j = 0; j < paragraphs.length; j++) {
+                            if (paragraphs[j].trim()) {
+                                pHtml += '<p>' + paragraphs[j].trim() + '</p>';
+                            }
+                        }
+                        var introSection = aboutSection.nextElementSibling;
+                        if (introSection) {
+                            var introPs = introSection.querySelectorAll('p');
+                            if (introPs.length > 0) {
+                                introSection.innerHTML = '<h3>关于我</h3>' + pHtml;
+                            }
+                        }
+                    }
+                }
+                
+                // 技术栈
+                if (data.techFrontend || data.techBackend || data.techTools) {
+                    var techStack = document.querySelector('.tech-stack');
+                    if (techStack) {
+                        var techHtml = '';
+                        if (data.techFrontend) {
+                            techHtml += '<div class="tech-item"><span class="tech-name">前端</span><span class="tech-detail">' + data.techFrontend + '</span></div>';
+                        }
+                        if (data.techBackend) {
+                            techHtml += '<div class="tech-item"><span class="tech-name">后端</span><span class="tech-detail">' + data.techBackend + '</span></div>';
+                        }
+                        if (data.techTools) {
+                            techHtml += '<div class="tech-item"><span class="tech-name">工具</span><span class="tech-detail">' + data.techTools + '</span></div>';
+                        }
+                        techStack.innerHTML = techHtml;
+                    }
+                }
+                
+                // 联系方式
+                if (data.email || data.github) {
+                    var contactInfo = document.querySelector('.contact-info');
+                    if (contactInfo) {
+                        var contactHtml = '';
+                        if (data.email) {
+                            contactHtml += '<div class="contact-item"><i class="iconfont icon-youxiang"></i><span>' + data.email + '</span></div>';
+                        }
+                        if (data.github) {
+                            contactHtml += '<div class="contact-item"><i class="iconfont icon-github"></i><span>GitHub: ' + data.github + '</span></div>';
+                        }
+                        contactInfo.innerHTML = contactHtml;
+                    }
+                }
+            } catch(e) {}
+        })();
+    </script>
+    <script>
+        // 视差滚动 + 内容上浮效果
+        (function() {
+            function initParallax() {
+                var heroBanner = document.querySelector('.page-hero');
+                var heroContent = document.querySelector('.page-hero-content');
+                if (!heroBanner || !heroContent) return;
+                var bgStyle = getComputedStyle(heroBanner).backgroundImage;
+                if (bgStyle && bgStyle !== 'none') {
+                    var parallaxBg = document.createElement('div');
+                    parallaxBg.className = 'parallax-bg';
+                    parallaxBg.style.backgroundImage = bgStyle;
+                    heroBanner.insertBefore(parallaxBg, heroBanner.firstChild);
+                    heroBanner.style.backgroundImage = 'none';
+                }
+                var ticking = false;
+                var bannerHeight = heroBanner.offsetHeight;
+                function updateParallax() {
+                    var scrollY = window.scrollY || window.pageYOffset;
+                    if (scrollY <= bannerHeight + 100) {
+                        var bg = heroBanner.querySelector('.parallax-bg');
+                        if (bg) bg.style.transform = 'translateY(' + (scrollY * 0.3) + 'px)';
+                        var opacity = Math.max(0, 1 - scrollY / (bannerHeight * 0.5));
+                        heroContent.style.transform = 'translateY(' + (-scrollY * 0.25) + 'px)';
+                        heroContent.style.opacity = opacity;
+                    }
+                    ticking = false;
+                }
+                window.addEventListener('scroll', function() {
+                    if (!ticking) { requestAnimationFrame(updateParallax); ticking = true; }
+                }, { passive: true });
+                updateParallax();
+            }
+            if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initParallax);
+            else initParallax();
+        })();
+    </script>
+</body>
+</html>

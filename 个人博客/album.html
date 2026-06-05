@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="H.博 Blog - 相册">
+    <title>相册 - H.博 Blog</title>
+    <link rel="stylesheet" href="styles.css?v=5">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+    <style>
+        /* 透明导航栏 */
+        .site-header {
+            background: transparent !important;
+            border-bottom: none !important;
+        }
+        .site-header.scrolled {
+            background: rgba(255,255,255,0.95) !important;
+            backdrop-filter: blur(8px) !important;
+            box-shadow: 0 1px 8px rgba(0,0,0,0.06) !important;
+        }
+        html.dark .site-header.scrolled {
+            background: rgba(35,35,35,0.95) !important;
+            box-shadow: 0 1px 8px rgba(0,0,0,0.3) !important;
+        }
+        .nav-link {
+            color: rgba(255,255,255,0.9) !important;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.2);
+            font-size: 13px !important;
+            padding: 6px 10px !important;
+        }
+        .nav-link:hover {
+            color: #fff !important;
+            background: rgba(255,255,255,0.15) !important;
+        }
+        .scrolled .nav-link {
+            color: #606266 !important;
+            text-shadow: none !important;
+        }
+        .scrolled .nav-link:hover {
+            color: #303133 !important;
+            background: #f5f7fa !important;
+        }
+        html.dark .scrolled .nav-link {
+            color: #b0b0b0 !important;
+        }
+        html.dark .scrolled .nav-link:hover {
+            color: #e5e5e5 !important;
+            background: #333 !important;
+        }
+        .theme-toggle, .search-toggle {
+            color: rgba(255,255,255,0.9) !important;
+        }
+        .theme-toggle:hover, .search-toggle:hover {
+            color: #fff !important;
+            background: rgba(255,255,255,0.15) !important;
+        }
+        .scrolled .theme-toggle, .scrolled .search-toggle {
+            color: var(--blog-text2) !important;
+        }
+        .scrolled .theme-toggle:hover, .scrolled .search-toggle:hover {
+            color: var(--blog-text) !important;
+            background: var(--blog-hover) !important;
+        }
+        html.dark .scrolled .theme-toggle, html.dark .scrolled .search-toggle {
+            color: #b0b0b0 !important;
+        }
+        html.dark .scrolled .theme-toggle:hover, html.dark .scrolled .search-toggle:hover {
+            color: #e5e5e5 !important;
+            background: #333 !important;
+        }
+        /* 页面Banner */
+        .page-hero {
+            position: relative;
+            width: 100%;
+            height: 40vh;
+            min-height: 280px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .page-hero .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.35);
+            z-index: 1;
+        }
+        .page-hero .hero-fade {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            background: linear-gradient(to bottom, transparent, var(--blog-bg));
+            z-index: 2;
+            pointer-events: none;
+        }
+        .page-hero-content {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            color: #fff;
+            padding: 0 24px;
+        }
+        .page-hero-title {
+            font-family: 'Noto Serif SC', 'ZCOOL XiaoWei', var(--blog-serif);
+            font-size: 36px;
+            font-weight: 900;
+            margin: 0 0 12px;
+            text-shadow: 0 3px 12px rgba(0,0,0,0.5);
+            line-height: 1.35;
+            letter-spacing: 8px;
+        }
+        .page-hero-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 2px;
+            background: rgba(255,255,255,0.6);
+            margin: 14px auto 0;
+            border-radius: 1px;
+        }
+        .page-hero-meta {
+            font-family: 'Noto Serif SC', 'ZCOOL XiaoWei', var(--blog-serif);
+            font-size: 15px;
+            margin: 0;
+            opacity: 0.85;
+            text-shadow: 0 1px 4px rgba(0,0,0,0.3);
+            letter-spacing: 3px;
+            font-style: italic;
+        }
+        @media (max-width: 768px) {
+            .page-hero {
+                height: 30vh;
+                min-height: 200px;
+            }
+            .page-hero-title {
+                font-size: 22px;
+            }
+            .page-hero .hero-fade {
+                height: 50px;
+            }
+        }
+        /* 视差背景层 */
+        .parallax-bg {
+            position: absolute;
+            top: -20%;
+            left: 0;
+            right: 0;
+            bottom: -20%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            will-change: transform;
+            z-index: 0;
+        }
+        .page-hero-content {
+            will-change: transform, opacity;
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="header-left">
+                <a href="index.html" class="site-title">H.博's Blog</a>
+                <nav class="nav-desktop">
+                    <a href="index.html" class="nav-link">
+                        <i class="iconfont icon-zhuye"></i> 主页
+                    </a>
+                    <a href="archive.html" class="nav-link">
+                        <i class="iconfont icon-guidang"></i> 归档
+                    </a>
+                    <a href="album.html" class="nav-link active">
+                        <i class="iconfont icon-tupian"></i> 相册
+                    </a>
+                    <a href="links.html" class="nav-link">
+                        <i class="iconfont icon-lianjie"></i> 友链
+                    </a>
+                    <a href="message.html" class="nav-link">
+                        <i class="iconfont icon-liuyan"></i> 留言
+                    </a>
+                    <a href="about.html" class="nav-link">
+                        <i class="iconfont icon-guanyu"></i> 关于
+                    </a>
+                </nav>
+            </div>
+            <div class="header-right">
+                <button class="theme-toggle" title="切换到暗色模式">
+                    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+                </button>
+                <button class="mobile-menu-btn">
+                    <span class="bar"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="page-hero" style="background-image: url('https://blog.feitwnd.cc/assets/bgc-IXDcA65l.webp');">
+        <div class="hero-overlay"></div>
+        <div class="hero-fade"></div>
+        <div class="page-hero-content">
+            <h1 class="page-hero-title">相册</h1>
+            <p class="page-hero-meta">细碎美好，收藏过往</p>
+        </div>
+    </div>
+
+    <main class="blog-layout">
+        <div class="blog-main">
+            <div class="main-inner">
+                <div class="album-page">
+                    <!-- 上传按钮 -->
+                    <div class="album-header">
+                        <h2 class="album-title">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                                <path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/>
+                            </svg>
+                            我的相册
+                        </h2>
+                        <button class="upload-btn" id="uploadBtn">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                                <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+                            </svg>
+                            上传照片
+                        </button>
+                    </div>
+
+                    <!-- 上传表单（默认隐藏） -->
+                    <div class="upload-form" id="uploadForm" style="display: none;">
+                        <div class="form-card">
+                            <h3 class="form-title">上传新照片</h3>
+                            <div class="form-group">
+                                <label>选择图片</label>
+                                <div class="file-input-wrapper">
+                                    <input type="file" id="imageInput" accept="image/*" class="file-input">
+                                    <div class="file-input-display" id="fileInputDisplay">
+                                        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                                            <path d="M19 7v2.99s-1.99.01-2 0V7h-3s.01-1.99 0-2h3V2h2v3h3v2h-3zm-3 4V8h-3V5H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-8h-3zM5 19l3-4 2 3 3-4 4 5H5z"/>
+                                        </svg>
+                                        <span>点击选择图片或拖拽到此处</span>
+                                    </div>
+                                </div>
+                                <div class="image-preview" id="imagePreview" style="display: none;">
+                                    <img id="previewImg" src="" alt="预览">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>照片标题</label>
+                                <input type="text" id="photoTitle" class="form-input" placeholder="给照片起个名字">
+                            </div>
+                            <div class="form-group">
+                                <label>故事/简介</label>
+                                <textarea id="photoStory" class="form-textarea" placeholder="写下这张照片背后的故事..." rows="4"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>拍摄日期</label>
+                                <input type="date" id="photoDate" class="form-input">
+                            </div>
+                            <div class="form-actions">
+                                <button class="btn btn-primary" id="submitPhoto">发布照片</button>
+                                <button class="btn btn-secondary" id="cancelUpload">取消</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 相册网格 -->
+                    <div class="album-grid" id="albumGrid">
+                        <!-- 照片将通过JavaScript动态加载 -->
+                    </div>
+
+                    <!-- 空状态 -->
+                    <div class="album-empty" id="albumEmpty">
+                        <svg viewBox="0 0 24 24" width="48" height="48" fill="currentColor">
+                            <path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/>
+                        </svg>
+                        <p>还没有照片</p>
+                        <span>点击上方"上传照片"按钮添加你的第一张照片</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 编辑模态框 -->
+    <div class="modal-overlay" id="editModal" style="display: none;">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>编辑照片信息</h3>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>照片标题</label>
+                    <input type="text" id="editTitle" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label>故事/简介</label>
+                    <textarea id="editStory" class="form-textarea" rows="4"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>拍摄日期</label>
+                    <input type="date" id="editDate" class="form-input">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="saveEdit">保存</button>
+                <button class="btn btn-secondary" id="cancelEdit">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 图片查看模态框 -->
+    <div class="image-modal-overlay" id="imageModal" style="display: none;">
+        <div class="image-modal">
+            <button class="image-modal-close" id="closeImageModal">&times;</button>
+            <div class="zoom-controls">
+                <button class="zoom-btn" id="zoomIn" title="放大">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                        <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14zM12 10h-2v2H9v-2H7V9h2V7h1v2h2v1z"/>
+                    </svg>
+                </button>
+                <span class="zoom-level" id="zoomLevel">100%</span>
+                <button class="zoom-btn" id="zoomOut" title="缩小">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                        <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14zM7 9h5v1H7z"/>
+                    </svg>
+                </button>
+                <button class="zoom-btn" id="zoomReset" title="重置">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                        <path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/>
+                    </svg>
+                </button>
+            </div>
+            <img id="fullImage" src="" alt="">
+            <div class="image-modal-info">
+                <h3 id="modalTitle"></h3>
+                <p id="modalStory"></p>
+                <span id="modalDate"></span>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-copy">© 2024 H.博. All rights reserved.</div>
+            <div class="footer-links">
+                <a href="/api/blog/sitemap.xml" target="_blank" rel="noopener">Sitemap</a>
+                <span class="divider">|</span>
+                <a href="/api/blog/rss" target="_blank" rel="noopener">RSS</a>
+            </div>
+        </div>
+    </footer>
+
+    <button class="back-to-top" title="回到顶部" style="display: none;">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+    </button>
+
+    <script src="script.js?v=5"></script>
+    <script src="album.js?v=2"></script>
+    <script>
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('.site-header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+    </script>
+    <script>
+        // 视差滚动 + 内容上浮效果
+        (function() {
+            function initParallax() {
+                var heroBanner = document.querySelector('.page-hero');
+                var heroContent = document.querySelector('.page-hero-content');
+                if (!heroBanner || !heroContent) return;
+                var bgStyle = getComputedStyle(heroBanner).backgroundImage;
+                if (bgStyle && bgStyle !== 'none') {
+                    var parallaxBg = document.createElement('div');
+                    parallaxBg.className = 'parallax-bg';
+                    parallaxBg.style.backgroundImage = bgStyle;
+                    heroBanner.insertBefore(parallaxBg, heroBanner.firstChild);
+                    heroBanner.style.backgroundImage = 'none';
+                }
+                var ticking = false;
+                var bannerHeight = heroBanner.offsetHeight;
+                function updateParallax() {
+                    var scrollY = window.scrollY || window.pageYOffset;
+                    if (scrollY <= bannerHeight + 100) {
+                        var bg = heroBanner.querySelector('.parallax-bg');
+                        if (bg) bg.style.transform = 'translateY(' + (scrollY * 0.3) + 'px)';
+                        var opacity = Math.max(0, 1 - scrollY / (bannerHeight * 0.5));
+                        heroContent.style.transform = 'translateY(' + (-scrollY * 0.25) + 'px)';
+                        heroContent.style.opacity = opacity;
+                    }
+                    ticking = false;
+                }
+                window.addEventListener('scroll', function() {
+                    if (!ticking) { requestAnimationFrame(updateParallax); ticking = true; }
+                }, { passive: true });
+                updateParallax();
+            }
+            if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initParallax);
+            else initParallax();
+        })();
+    </script>
+</body>
+</html>

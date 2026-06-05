@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="H.博 Blog - 归档">
+    <title>归档 - H.博 Blog</title>
+    <link rel="stylesheet" href="styles.css?v=21">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+    <style>
+        /* 归档页面专用样式 - 仿照 FeiTwnd */
+        .site-header {
+            background: transparent !important;
+            border-bottom: none !important;
+        }
+        .site-header.scrolled {
+            background: rgba(255,255,255,0.95) !important;
+            backdrop-filter: blur(8px) !important;
+            box-shadow: 0 1px 8px rgba(0,0,0,0.06) !important;
+        }
+        html.dark .site-header.scrolled {
+            background: rgba(35,35,35,0.95) !important;
+            box-shadow: 0 1px 8px rgba(0,0,0,0.3) !important;
+        }
+        .nav-link {
+            color: rgba(255,255,255,0.9) !important;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.2);
+            font-size: 13px !important;
+            padding: 6px 10px !important;
+        }
+        .nav-link:hover {
+            color: #fff !important;
+            background: rgba(255,255,255,0.15) !important;
+        }
+        .scrolled .nav-link {
+            color: #606266 !important;
+            text-shadow: none !important;
+        }
+        .scrolled .nav-link:hover {
+            color: #303133 !important;
+            background: #f5f7fa !important;
+        }
+        html.dark .scrolled .nav-link {
+            color: #b0b0b0 !important;
+        }
+        html.dark .scrolled .nav-link:hover {
+            color: #e5e5e5 !important;
+            background: #333 !important;
+        }
+
+        /* 搜索和主题切换按钮 */
+        .theme-toggle,
+        .search-toggle {
+            color: rgba(255,255,255,0.9) !important;
+        }
+        .theme-toggle:hover,
+        .search-toggle:hover {
+            color: #fff !important;
+            background: rgba(255,255,255,0.15) !important;
+        }
+        .scrolled .theme-toggle,
+        .scrolled .search-toggle {
+            color: var(--blog-text2) !important;
+        }
+        .scrolled .theme-toggle:hover,
+        .scrolled .search-toggle:hover {
+            color: var(--blog-text) !important;
+            background: var(--blog-hover) !important;
+        }
+        html.dark .scrolled .theme-toggle,
+        html.dark .scrolled .search-toggle {
+            color: #b0b0b0 !important;
+        }
+        html.dark .scrolled .theme-toggle:hover,
+        html.dark .scrolled .search-toggle:hover {
+            color: #e5e5e5 !important;
+            background: #333 !important;
+        }
+
+        /* 英雄横幅 */
+        .archive-hero {
+            position: relative;
+            width: 100%;
+            height: 40vh;
+            min-height: 280px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .archive-hero .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.35);
+            z-index: 1;
+        }
+        .archive-hero .hero-fade {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            background: linear-gradient(to bottom, transparent, var(--blog-bg));
+            z-index: 2;
+            pointer-events: none;
+        }
+        .archive-hero-content {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            color: #fff;
+            padding: 0 24px;
+        }
+        .archive-hero-title {
+            font-family: 'Noto Serif SC', 'ZCOOL XiaoWei', var(--blog-serif);
+            font-size: 36px;
+            font-weight: 900;
+            margin: 0 0 12px;
+            text-shadow: 0 3px 12px rgba(0,0,0,0.5);
+            line-height: 1.35;
+            letter-spacing: 8px;
+        }
+        .archive-hero-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 2px;
+            background: rgba(255,255,255,0.6);
+            margin: 14px auto 0;
+            border-radius: 1px;
+        }
+        .archive-hero-meta {
+            font-family: 'Noto Serif SC', 'ZCOOL XiaoWei', var(--blog-serif);
+            font-size: 15px;
+            margin: 0;
+            opacity: 0.85;
+            text-shadow: 0 1px 4px rgba(0,0,0,0.3);
+            letter-spacing: 3px;
+            font-style: italic;
+        }
+
+        /* 归档内容区域 */
+        .archive-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 32px 28px;
+        }
+        .archive-card {
+            background: var(--blog-card);
+            border-radius: 10px;
+            border: 1px solid var(--blog-border);
+            padding: 24px 28px;
+        }
+        .archive-card-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--blog-border-light);
+            margin-bottom: 24px;
+            color: var(--blog-text3);
+            font-size: 14px;
+        }
+        .archive-timeline {
+            border-left: 2px solid var(--blog-border-light);
+            padding-left: 24px;
+            margin-left: 12px;
+        }
+        .archive-year-group {
+            margin-bottom: 32px;
+        }
+        .archive-year-group:last-child {
+            margin-bottom: 0;
+        }
+        .archive-year-label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 26px;
+            font-weight: 900;
+            color: var(--blog-text);
+            margin: 0 0 16px 0;
+            font-family: 'Noto Serif SC', 'ZCOOL XiaoWei', var(--blog-serif);
+            position: relative;
+            letter-spacing: 2px;
+        }
+        .archive-year-dot {
+            position: absolute;
+            left: -30px;
+            width: 12px;
+            height: 12px;
+            background: var(--blog-card);
+            border: 2px solid var(--blog-text3);
+            border-radius: 50%;
+        }
+        .archive-year-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .archive-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+        .archive-item:hover {
+            background: var(--blog-hover);
+        }
+        .archive-item-dot {
+            position: absolute;
+            left: -30px;
+            width: 8px;
+            height: 8px;
+            background: var(--blog-text3);
+            border-radius: 50%;
+            transition: all 0.2s ease;
+        }
+        .archive-item:hover .archive-item-dot {
+            background: var(--blog-text);
+        }
+        .archive-item-date {
+            font-size: 14px;
+            color: var(--blog-text3);
+            min-width: 50px;
+            font-family: 'Noto Serif SC', var(--blog-serif);
+            letter-spacing: 1px;
+        }
+        .archive-item-title {
+            font-size: 15px;
+            color: var(--blog-text);
+            transition: color 0.2s ease;
+            font-family: 'Noto Serif SC', var(--blog-sans);
+            letter-spacing: 0.5px;
+        }
+        .archive-item:hover .archive-item-title {
+            color: var(--blog-text2);
+        }
+
+        /* 暗色模式 */
+        html.dark .archive-timeline {
+            border-left-color: var(--blog-border);
+        }
+        html.dark .archive-year-dot {
+            border-color: var(--blog-card);
+        }
+        html.dark .archive-item-dot {
+            background: #555;
+        }
+        html.dark .archive-item:hover .archive-item-dot {
+            background: #e5e5e5;
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .archive-hero {
+                height: 30vh;
+                min-height: 200px;
+            }
+            .archive-hero-title {
+                font-size: 22px;
+            }
+            .archive-hero .hero-fade {
+                height: 50px;
+            }
+            .archive-content {
+                padding: 20px 16px;
+            }
+        }
+        /* 视差背景层 */
+        .parallax-bg {
+            position: absolute;
+            top: -20%;
+            left: 0;
+            right: 0;
+            bottom: -20%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            will-change: transform;
+            z-index: 0;
+        }
+        .archive-hero-content {
+            will-change: transform, opacity;
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header" id="archiveHeader">
+        <div class="header-inner">
+            <div class="header-left">
+                <nav class="nav-desktop">
+                    <a href="index.html" class="nav-link">主页</a>
+                    <a href="archive.html" class="nav-link">归档</a>
+                    <a href="album.html" class="nav-link">相册</a>
+                    <a href="links.html" class="nav-link">友链</a>
+                    <a href="message.html" class="nav-link">留言</a>
+                    <a href="about.html" class="nav-link">关于</a>
+                </nav>
+            </div>
+            <div class="header-right">
+                <button class="theme-toggle" title="切换到暗色模式">
+                    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+                </button>
+                <div class="search-area">
+                    <div class="search-box">
+                        <input type="text" placeholder="搜索文章..." class="search-input">
+                    </div>
+                    <button class="search-toggle" title="搜索">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    </button>
+                </div>
+                <button class="mobile-menu-btn">
+                    <span class="bar"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="archive-hero" style="background-image: url('https://blog.feitwnd.cc/assets/bgc-IXDcA65l.webp');">
+        <div class="hero-overlay"></div>
+        <div class="hero-fade"></div>
+        <div class="archive-hero-content">
+            <h1 class="archive-hero-title">归档</h1>
+            <p class="archive-hero-meta">时光轴上的足迹</p>
+        </div>
+    </div>
+
+    <main class="archive-content">
+        <div class="archive-card">
+            <div class="archive-card-header">
+                <span>共 6 篇文章</span>
+            </div>
+            <div class="archive-timeline">
+                <div class="archive-year-group">
+                    <h2 class="archive-year-label">
+                        <span class="archive-year-dot"></span>
+                        2024
+                    </h2>
+                    <ul class="archive-year-list">
+                        <li class="archive-item">
+                            <span class="archive-item-dot"></span>
+                            <span class="archive-item-date">01-15</span>
+                            <span class="archive-item-title">Vue 3 组合式 API 最佳实践</span>
+                        </li>
+                        <li class="archive-item">
+                            <span class="archive-item-dot"></span>
+                            <span class="archive-item-date">01-10</span>
+                            <span class="archive-item-title">周末的咖啡馆时光</span>
+                        </li>
+                        <li class="archive-item">
+                            <span class="archive-item-dot"></span>
+                            <span class="archive-item-date">01-05</span>
+                            <span class="archive-item-title">TypeScript 类型体操入门指南</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="archive-year-group">
+                    <h2 class="archive-year-label">
+                        <span class="archive-year-dot"></span>
+                        2023
+                    </h2>
+                    <ul class="archive-year-list">
+                        <li class="archive-item">
+                            <span class="archive-item-dot"></span>
+                            <span class="archive-item-date">12-20</span>
+                            <span class="archive-item-title">年终总结：2023年的成长与收获</span>
+                        </li>
+                        <li class="archive-item">
+                            <span class="archive-item-dot"></span>
+                            <span class="archive-item-date">11-15</span>
+                            <span class="archive-item-title">React Hooks 深入解析</span>
+                        </li>
+                        <li class="archive-item">
+                            <span class="archive-item-dot"></span>
+                            <span class="archive-item-date">10-08</span>
+                            <span class="archive-item-title">我的第一个开源项目</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-copy">© 2024 H.博. All rights reserved.</div>
+            <div class="footer-links">
+                <a href="/api/blog/sitemap.xml" target="_blank" rel="noopener">Sitemap</a>
+                <span class="divider">|</span>
+                <a href="/api/blog/rss" target="_blank" rel="noopener">RSS</a>
+            </div>
+        </div>
+    </footer>
+
+    <button class="back-to-top" title="回到顶部" style="display: none;">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+    </button>
+
+    <script src="script.js?v=5"></script>
+    <script>
+        // 归档页面头部滚动效果
+        (function() {
+            var header = document.getElementById('archiveHeader');
+            if (!header) return;
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+        })();
+    </script>
+    <script>
+        // 视差滚动 + 内容上浮效果
+        (function() {
+            function initParallax() {
+                var heroBanner = document.querySelector('.archive-hero');
+                var heroContent = document.querySelector('.archive-hero-content');
+                if (!heroBanner || !heroContent) return;
+                var bgStyle = getComputedStyle(heroBanner).backgroundImage;
+                if (bgStyle && bgStyle !== 'none') {
+                    var parallaxBg = document.createElement('div');
+                    parallaxBg.className = 'parallax-bg';
+                    parallaxBg.style.backgroundImage = bgStyle;
+                    heroBanner.insertBefore(parallaxBg, heroBanner.firstChild);
+                    heroBanner.style.backgroundImage = 'none';
+                }
+                var ticking = false;
+                var bannerHeight = heroBanner.offsetHeight;
+                function updateParallax() {
+                    var scrollY = window.scrollY || window.pageYOffset;
+                    if (scrollY <= bannerHeight + 100) {
+                        var bg = heroBanner.querySelector('.parallax-bg');
+                        if (bg) bg.style.transform = 'translateY(' + (scrollY * 0.3) + 'px)';
+                        var opacity = Math.max(0, 1 - scrollY / (bannerHeight * 0.5));
+                        heroContent.style.transform = 'translateY(' + (-scrollY * 0.25) + 'px)';
+                        heroContent.style.opacity = opacity;
+                    }
+                    ticking = false;
+                }
+                window.addEventListener('scroll', function() {
+                    if (!ticking) { requestAnimationFrame(updateParallax); ticking = true; }
+                }, { passive: true });
+                updateParallax();
+            }
+            if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initParallax);
+            else initParallax();
+        })();
+    </script>
+</body>
+</html>

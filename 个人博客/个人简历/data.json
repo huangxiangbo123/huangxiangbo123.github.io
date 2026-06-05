@@ -1,0 +1,98 @@
+{
+  "userInfo": {
+    "name": "黄向博",
+    "avatar": "",
+    "position": "软件测试工程师",
+    "tags": ["自动化测试", "接口测试", "性能测试", "AI场景落地"],
+    "intro": "5年软件测试经验，擅长接口测试、自动化测试，具备Linux环境操作能力，熟悉AI场景化测试落地。",
+    "phone": "138****5678",
+    "email": "huangxiangbo@email.com",
+    "city": "北京",
+    "workYears": 5,
+    "education": "本科 | 北京理工大学 | 2019年毕业 | 计算机科学与技术",
+    "careerOverview": "从业5年，专注于软件测试领域，具备丰富的功能测试、接口测试、自动化测试及性能测试经验。擅长制定测试策略、编写规范化测试用例，熟练运用Python进行自动化测试脚本开发。熟悉Linux环境操作，能够独立完成测试环境搭建与维护。积极探索AI在测试领域的应用，成功落地多个AI辅助测试场景，有效提升测试效率与质量。"
+  },
+  "projects": [
+    {
+      "id": 1,
+      "name": "家电购物商城测试",
+      "intro": "家电购物商城，实现家电浏览、加入购物车、下单、支付等核心功能，面向普通消费者。团队规模8人，开发周期6个月。",
+      "duty": "负责整个商城的功能测试、接口测试，参与测试计划与测试策略编写，执行测试用例，查找并提交bug，进行回归测试，整理测试报告。",
+      "technology": ["Postman", "Python", "MySQL", "JMeter"],
+      "achievement": "发现并修复核心bug30+，优化测试用例20+，保证项目上线后无重大功能缺陷，提升用户体验。",
+      "tags": ["功能测试", "接口测试", "数据库测试"]
+    },
+    {
+      "id": 2,
+      "name": "医疗器械管理网站测试",
+      "intro": "医疗器械管理网站，实现医疗器械入库、出库、库存管理、数据统计等功能，面向医疗机构工作人员。团队规模6人，开发周期4个月。",
+      "duty": "负责网站功能测试、性能测试，编写测试计划与测试用例，进行数据校验，执行回归测试，分析测试报告，优化测试流程。",
+      "technology": ["Linux", "JMeter", "MySQL", "Postman"],
+      "achievement": "完成性能测试优化，将页面加载时间缩短30%，发现并修复高优先级bug25+，确保网站符合医疗器械管理相关规范。",
+      "tags": ["功能测试", "性能测试", "数据校验"]
+    },
+    {
+      "id": 3,
+      "name": "大学生勤工俭学管理系统测试",
+      "intro": "大学生勤工俭学管理系统，实现岗位发布、学生报名、考勤管理、薪资结算等功能，面向高校及学生。团队规模5人，开发周期3个月。",
+      "duty": "负责系统功能测试、接口测试、自动化测试，编写规范化测试用例，进行bug跟踪与回归测试，整理测试报告，优化测试策略。",
+      "technology": ["Selenium", "Pytest", "Python", "Postman"],
+      "achievement": "实现核心模块自动化测试，减少重复测试工作量40%，发现并修复bug20+，确保系统稳定运行，满足高校勤工俭学管理需求。",
+      "tags": ["自动化测试", "接口测试", "功能测试"]
+    }
+  ],
+  "technologies": [
+    {
+      "category": "数据库相关",
+      "items": [
+        {"name": "MySQL", "description": "熟练掌握数据库增删改查、数据校验、bug查找"},
+        {"name": "SQLite", "description": "轻量化数据库操作与管理"}
+      ]
+    },
+    {
+      "category": "Linux相关",
+      "items": [
+        {"name": "基础操作", "description": "文件操作、目录管理、权限设置"},
+        {"name": "常用命令", "description": "进程管理、日志查看、网络配置、系统监控"}
+      ]
+    },
+    {
+      "category": "Python相关",
+      "items": [
+        {"name": "Selenium", "description": "Web自动化测试框架，实现UI自动化测试"},
+        {"name": "Pytest", "description": "Python测试框架，支持参数化、fixture等高级特性"},
+        {"name": "Requests", "description": "HTTP接口测试库，实现接口自动化"}
+      ]
+    },
+    {
+      "category": "接口相关",
+      "items": [
+        {"name": "Postman", "description": "接口调试、接口测试用例设计、接口异常处理"},
+        {"name": "JMeter", "description": "接口测试、性能测试工具"}
+      ]
+    },
+    {
+      "category": "性能相关",
+      "items": [
+        {"name": "JMeter", "description": "性能测试场景设计、性能瓶颈分析"},
+        {"name": "性能优化", "description": "性能测试报告分析、优化建议制定"}
+      ]
+    },
+    {
+      "category": "AI相关",
+      "items": [
+        {"name": "AI辅助测试", "description": "AI在自动化测试中的应用、AI辅助bug查找"},
+        {"name": "场景化落地", "description": "AI测试场景设计、智能化测试方案"}
+      ]
+    }
+  ],
+  "testProcess": [
+    {"step": "需求分析", "description": "深入理解项目需求，明确测试范围与重点", "sort": 1},
+    {"step": "测试计划", "description": "制定测试策略，确定测试优先级、资源分配与进度安排", "sort": 2},
+    {"step": "用例设计", "description": "编写规范化测试用例，覆盖功能、接口、性能等维度", "sort": 3},
+    {"step": "测试执行", "description": "执行测试用例，记录测试结果，发现并提交bug", "sort": 4},
+    {"step": "bug跟踪", "description": "使用Bug管理工具跟踪bug状态，推动bug修复", "sort": 5},
+    {"step": "回归测试", "description": "验证bug修复效果，确保无新缺陷引入", "sort": 6},
+    {"step": "测试报告", "description": "整理测试报告，分析测试结果，提出优化建议", "sort": 7}
+  ]
+}
